@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { privacyConsent, site } from "@/config/site";
 import { ACCEPTED_FILE_TYPES } from "@/lib/validate";
-import { COMPANY } from "../company";
+import { BRAND, COMPANY } from "../company";
 import { useInquiry, type OrderLine } from "../inquiry";
 import { useContact } from "../useContact";
 import FileList from "./FileList";
@@ -36,7 +36,7 @@ export default function Contact() {
   return (
     <section id="contact" className="v1-contact" data-tone="white-page">
       <div className="v1-contact-title">
-        <p className="v1-19">{COMPANY}</p>
+        <p className="v1-19">{BRAND}</p>
         <h2 className="v1-57">견적 문의<br /><a href={site.phoneHref}>{site.phone}</a></h2>
       </div>
       {c.state === "done" ? (

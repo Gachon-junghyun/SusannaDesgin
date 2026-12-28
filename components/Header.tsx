@@ -41,10 +41,18 @@ const FONTS_NAV = { href: "/fonts", label: "글꼴" };
  */
 const MAKER_NAV: { href: string; label: string; tag?: string } = { href: "/maker", label: "간판 만들기" };
 
+/**
+ * 아크릴 메뉴 (F39, 2026-12-28 사람 결정 «홈 메뉴에 아크릴 넣어줘»). 같은 규칙으로 페이지가 열리는 조건과 한 값에서 갈립니다.
+ * 자리는 간판디자인 바로 뒤입니다. 누르면 자기 머리말을 쓰는 독립 페이지(수산나아크릴)로 갑니다.
+ */
+const ACRYLIC_NAV = { href: "/acrylic", label: "아크릴" };
+
 /** 이 높이만큼 히어로가 헤더 아래로 깔립니다 (HeroSlider 상단 패딩과 맞춤) */
 const SOLID_AT = 40;
 
 export default function Header({
+  /** 아크릴 메뉴를 세울지. `SHOW_ACRYLIC || 미리보기 켜짐 || 개발 서버` (F39) */
+  acrylicVisible = false,
   /** 제품 메뉴를 세울지. `SHOW_PRODUCTS || 미리보기 켜짐` (F23·F24) */
   productsVisible = false,
   /** 글꼴 메뉴를 세울지. `SHOW_FONTS || 미리보기 켜짐` (F25) */
@@ -54,6 +62,7 @@ export default function Header({
   /** 「간판 만들기」 옆 작은 표시(`MAKER_BETA`). 빈 문자열이면 안 붙습니다 */
   makerBeta = "",
 }: {
+  acrylicVisible?: boolean;
   productsVisible?: boolean;
   fontsVisible?: boolean;
   makerVisible?: boolean;
@@ -67,6 +76,7 @@ export default function Header({
     NAV[0],
     NAV[1],
     NAV[2],
+    ...(acrylicVisible ? [ACRYLIC_NAV] : []),
     ...(productsVisible ? [PRODUCTS_NAV] : []),
     ...(fontsVisible ? [FONTS_NAV] : []),
     ...(makerVisible ? [{ ...MAKER_NAV, tag: makerBeta || undefined }] : []),
@@ -172,7 +182,7 @@ export default function Header({
           </Link>
 
           <nav aria-label="주 메뉴" className="hidden lg:block">
-            <ul className="flex items-center gap-9">
+            <ul className="flex items-center gap-5 xl:gap-9">
               {nav.map((n) => {
                 const active = pathname.startsWith(n.href);
                 return (

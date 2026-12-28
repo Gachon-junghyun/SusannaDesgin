@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { COMPANY } from "../company";
+import { BRAND } from "../company";
 import Icon from "./Icon";
 import { fees, items as goods } from "./items";
 import Media from "./Media";
@@ -68,7 +68,7 @@ export default function Hero() {
         ))}
       </div>
       <div className="v1-hero-text">
-        <p className="v1-19">{COMPANY}</p>
+        <p className="v1-19">{BRAND}</p>
         <h1>아크릴 글자와 <span>표지판 제작</span><br />현판, 명패, 도면 커팅</h1>
         <nav className="v1-pick" aria-label="품목 고르기">
           {goods.map((g) => <ItemLink key={g.id} item={g.id}><b>{g.name}<Icon name={g.icon} /></b><span>{g.from}</span></ItemLink>)}

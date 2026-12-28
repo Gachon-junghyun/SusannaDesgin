@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { acrylic } from "@/config/acrylic";
-import { COMPANY } from "../company";
+import { BRAND } from "../company";
 import { toContact, type Part } from "../inquiry";
 import Icon, { type IconName } from "./Icon";
 import Media from "./Media";
@@ -116,7 +116,7 @@ export default function Panels() {
             <p className="v1-panel-no v1-14">{String(i + 1).padStart(2, "0")}</p>
             <p className="v1-tag v1-panel-tag"><Icon name={p.icon} />{p.tag}</p>
             <span className="v1-panel-line" />
-            <p className="v1-panel-side v1-14">{COMPANY}</p>
+            <p className="v1-panel-side v1-14">{BRAND}</p>
             <div className="v1-panel-text">
               <h2 className="v1-43">{p.title.map((t) => <span key={t}>{t}</span>)}</h2>
               <Go item={p.button.item} className="v1-pair"><span><Icon name={p.icon} /></span><span>{p.button.label}</span></Go>

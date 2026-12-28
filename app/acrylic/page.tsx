@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { COMPANY } from "@/components/acrylic/company";
+import { BRAND } from "@/components/acrylic/company";
 import { InquiryProvider } from "@/components/acrylic/inquiry";
 import V1 from "@/components/acrylic/v1";
 import { isItem } from "@/components/acrylic/v1/items";
@@ -22,7 +22,7 @@ import { ogImage } from "@/lib/seo";
  */
 export const dynamic = "force-dynamic";
 
-const title = `아크릴 글자와 표지판 제작 | ${COMPANY}`;
+const title = `${BRAND} | 아크릴 글자, 표지판, 도면 커팅`;
 const description = "아크릴 글자, 표지판, 현판, 명패, 도면 커팅. 글자 단가 계산, 단가표, 도면 견적.";
 
 export const metadata: Metadata = {

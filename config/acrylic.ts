@@ -1,6 +1,8 @@
 ﻿const baseFee = 15000;
 
 export const acrylic = {
+  /** 페이지 이름(2026-12-28). 사업자 정보와 접수 확인에는 법인명을 그대로 씁니다 */
+  brand: "수산나아크릴",
   note: "수산나디자인 제안 단가안, 원, 부가세 별도",
   vat: 0.1, baseFee, minOrder: 30000,
   letters: {

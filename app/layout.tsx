@@ -10,7 +10,7 @@ import FloatingBar from "@/components/FloatingBar";
 import PreviewBar from "@/components/PreviewBar";
 import ClarityGate from "@/components/ClarityGate";
 import SiteChrome from "@/components/SiteChrome";
-import { MAKER_BETA, MAKER_IN_NAV, SHOW_FONTS, SHOW_MAKER, SHOW_PRODUCTS } from "@/config/flags";
+import { MAKER_BETA, MAKER_IN_NAV, SHOW_ACRYLIC, SHOW_FONTS, SHOW_MAKER, SHOW_PRODUCTS } from "@/config/flags";
 import { agentIntake, seo, site } from "@/config/site";
 import { clarityBootstrap, gaBootstrap } from "@/lib/analytics";
 import { getPreview } from "@/lib/preview";
@@ -270,6 +270,7 @@ export default async function RootLayout({
           </a>
           {/* 제품 메뉴는 공개 스위치 또는 미리보기로만 섭니다 (F24) */}
           <Header
+            acrylicVisible={SHOW_ACRYLIC || preview.on || process.env.NODE_ENV === "development"}
             productsVisible={SHOW_PRODUCTS || preview.on}
             fontsVisible={SHOW_FONTS || preview.on}
             makerVisible={(SHOW_MAKER && MAKER_IN_NAV) || preview.on}

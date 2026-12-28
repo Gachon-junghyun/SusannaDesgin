@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { site } from "@/config/site";
-import { COMPANY } from "../company";
+import { BRAND } from "../company";
 import { toContact } from "../inquiry";
 import { ItemLink } from "./orderState";
 
@@ -38,9 +38,9 @@ export default function Header() {
 
   return (
     <header className="v1-header" data-now={tone}>
-      <a href="#top" className="v1-logo" aria-label={`${COMPANY} 처음으로`}>
+      <a href="#top" className="v1-logo" aria-label={`${BRAND} 처음으로`}>
         <span className="v1-logo-mark" />
-        <span className="v1-logo-name">{COMPANY}</span>
+        <span className="v1-logo-name">{BRAND}</span>
       </a>
       <nav className="v1-nav" aria-label="구역">{links}</nav>
       <a href={site.phoneHref} className="v1-phone">{site.phone}</a>
