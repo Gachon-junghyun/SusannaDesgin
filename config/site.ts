@@ -6,7 +6,7 @@
 
 // 아래 `noindexPaths` 가 제품 페이지의 공개 여부를 이 스위치 하나로 판단합니다.
 // ⚠️ `content.ts` 는 이 파일을 import 하지 않습니다 — 이 방향으로만 두세요(순환 방지).
-import { SHOW_FONTS, SHOW_MAKER, SHOW_PRODUCTS } from "./flags";
+import { SHOW_ACRYLIC, SHOW_FONTS, SHOW_MAKER, SHOW_PRODUCTS } from "./flags";
 
 /**
  * 최종 확정 도메인. 이 주소 위에서 돌 때만 검색엔진에 노출됩니다.
@@ -366,6 +366,8 @@ export const noindexPaths: readonly string[] = [
   ...(SHOW_PRODUCTS ? [] : ["/products"]),
   /** 글꼴 견본(F25) — 같은 이유로 `SHOW_FONTS` 한 값에 묶었습니다 */
   ...(SHOW_FONTS ? [] : ["/fonts"]),
+  /** 아크릴 페이지(F37) — 같은 이유로 `SHOW_ACRYLIC` 한 값에 묶었습니다 */
+  ...(SHOW_ACRYLIC ? [] : ["/acrylic"]),
   /** 간판 메이커(F26) — 같은 이유로 `SHOW_MAKER` 한 값에 묶었습니다 */
   ...(SHOW_MAKER ? [] : ["/maker", "/maker/trace", "/maker/color"]),
 ];

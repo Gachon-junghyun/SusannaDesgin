@@ -90,8 +90,9 @@ const CONTACT_TRACKING =
  * 🔴 **메이커를 빼는 이유는 무게입니다.** Clarity 는 화면이 바뀔 때마다 그 변화를 기록하는데, 메이커는
  * 끌 때마다 SVG 가 매 프레임 바뀌는 편집기라 손님 손에 걸리는 곳이 바로 여기입니다.
  * 손님이 그린 간판(상호·전화번호가 들어가기 쉬움)과 올린 사진이 녹화에 남지 않는 것도 같이 얻습니다.
+ * `/acrylic`(F37)은 손님 도면의 윤곽선과 파일 이름이 화면에 그대로 그려져서 뺍니다 — 글자 가리기로는 SVG 좌표가 안 가려집니다.
  */
-const CLARITY_SKIP = /^\/(admin|maker)(\/|$)/;
+const CLARITY_SKIP = /^\/(admin|maker|acrylic)(\/|$)/;
 
 export function claritySkipped(pathname: string): boolean {
   return CLARITY_SKIP.test(pathname);

@@ -39,6 +39,15 @@ export const CUSTOM_FONT_STORAGE_KEY = "susanna-custom-font";
  */
 export const SHOW_FONTS: boolean = false;
 
+/* ------------------------------------------------------------------ 아크릴 페이지 (F37) */
+
+/**
+ * `/acrylic`(아크릴 글자와 표지판) 를 손님에게 보일지. `SHOW_FONTS` 와 같은 모양의 스위치입니다 (2026-12-28 신설).
+ * 꺼져 있으면 손님에게는 404 이고, 관리자 «새 디자인 미리보기»(F23)와 개발 서버에서만 보입니다.
+ * `noindexPaths` 도 이 값 하나에서 갈립니다. 여는 것은 대표님 결정이고, 그 전에 `config/acrylic.ts` 단가를 확정해야 합니다.
+ */
+export const SHOW_ACRYLIC: boolean = false;
+
 /* ------------------------------------------------------------------ 제품 (F24) */
 
 /**
