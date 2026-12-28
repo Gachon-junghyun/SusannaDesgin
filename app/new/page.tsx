@@ -6,13 +6,17 @@ import HomeWorks from "@/components/HomeWorks";
 import Img from "@/components/Img";
 import ProcessPanels from "@/components/ProcessPanels";
 import QuickQuoteForm from "@/components/QuickQuoteForm";
+import RememberHome from "@/components/RememberHome";
 import Reveal from "@/components/Reveal";
 import { SectionHeading } from "@/components/Section";
 import { SHOW_DETAIL_POPUPS, stepPhotoAlt, workCategories } from "@/config/content";
-import { site } from "@/config/site";
+import { newFaq, newKeywords, signGuides } from "@/config/new-landing";
+import { seo, site } from "@/config/site";
 import { getBlocks, getWorks } from "@/lib/cms";
+import JsonLd from "@/components/JsonLd";
 import { imageExists } from "@/lib/images";
 import { getPreview } from "@/lib/preview";
+import { pageMetadata } from "@/lib/seo";
 import hero from "@/public/images/hero-new/slides.json";
 import "./new.css";
 
@@ -26,16 +30,15 @@ import "./new.css";
  * - 바탕은 처음부터 끝까지 종이색 한 장 — 흰 칸·먹색 띠·구역 경계선을 두지 않습니다(`new.css`).
  * - 🔴 «대전»은 이 페이지 문구에서 뺍니다. CMS 문구에 들어 있어도 `national()` 이 지웁니다(시공 사례의 «지역» 칸은 사실이라 둡니다).
  * - 🔴 공장 평수는 적지 않습니다(2026-11-17 사람: «홈페이지에 이제 평수는 안 적을거야»).
- * - 검색엔진에는 올리지 않습니다(noindex) — 예전 홈과 문구가 겹쳐 검색 순위가 갈리지 않게. 광고 링크로만 들어옵니다.
+ * - 🔴 검색엔진에 엽니다(2026-11-18 사람: «new 페이지 모든 곳에서 로봇 및 구글 네이버가 막 접근할 수 있게 다 열어줘, 구조로도 다 연결해주고»).
+ *   예전(11-17)엔 noindex 였습니다 — 예전 홈과 문구가 겹쳐 검색 순위가 갈리지 않게. 그 위험은 그대로 남아 있어 ARCHITECTURE §7 부채에 적었습니다.
+ *   제목·설명은 `config/site.ts` `seo.pages["/new"]` 한 곳 — 메타·OG·사이트맵·llms.txt 가 다 거기서 나옵니다.
+ *   연결: 사이트맵(`app/sitemap.ts`) · 푸터 «사업» 열 · llms.txt «주요 페이지» · 아래 WebPage 구조화 데이터(회사 `#business` 에 이음).
  */
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "간판 디자인, 제작, 시공 | 수산나디자인",
-  description: "간판을 디자인하고, 자체 공장에서 직접 만들어 설치합니다. 상담부터 시공 후 관리까지 한자리에서 맡습니다.",
-  robots: { index: false, follow: true },
-  alternates: { canonical: "/new" },
-};
+/** 홈(layout)의 «대전 …» keywords 대신 전국 검색어(F38) */
+export const metadata: Metadata = { ...pageMetadata("/new"), keywords: newKeywords };
 
 const pretendard = localFont({
   src: [
@@ -53,27 +56,27 @@ const archivo = localFont({
   display: "swap",
 });
 
-/** 첫 화면 문구 — 예전 홈 히어로 문구에서 «대전»과 평수를 뺀 것. 사진·튀어나옴 자리는 slides.json(시안에서 뽑음) */
+/** 첫 화면 문구(`\n`, `|` 는 휴대폰에서만 줄바꿈 — HeroPop `MobileBreaks`) — 예전 홈 히어로 문구에서 «대전»과 평수를 뺀 것. 사진·튀어나옴 자리는 slides.json(시안에서 뽑음) */
 const COPY: { title: string; sub?: string; alt: string }[] = [
   // 1·2장 문구는 시안과 맞바꿨습니다(2026-11-17 사람: «수산나디자인입니다 글씨를 우리 수산나디자인 그림에, 간판을 마음껏 만들어 보세요를 아이덴티스트에»)
   {
-    title: "안녕하세요 수산나디자인입니다",
+    title: "안녕하세요\n수산나디자인|입니다",
     sub: "간판을 디자인하고, 직접 만들어 설치해 온 업체입니다. 상담부터 시공 후 관리까지 한자리에서 맡습니다.",
     alt: "수산나디자인 공장 정면, 빨간 차양 끝에 단 (주)수산나디자인 간판",
   },
-  { title: "간판을 마음껏 만들어 보세요", alt: "수산나디자인이 만든 무대 사인" },
+  { title: "간판을\n마음껏\n만들어 보세요", alt: "수산나디자인이 만든 무대 사인" },
   {
-    title: "건물의 이름을 가장 높은 곳에",
+    title: "건물의 이름을\n가장 높은 곳에",
     sub: "빌딩 외벽, 옥상 광고탑, 도로변 사인까지. 규모가 큰 현장을 다뤄 왔습니다.",
     alt: "건물 옥상에 대형 채널 간판을 시공한 모습",
   },
   {
-    title: "사인물을 넘어 철구조물까지",
+    title: "사인물을 넘어\n철구조물까지",
     sub: "캐노피, 파사드, 구조물 설계와 제작, 시공을 함께 진행합니다.",
     alt: "상가 건물 외벽에 대형 사인물을 설치한 모습",
   },
   {
-    title: "자체 공장에서 직접 만듭니다",
+    title: "자체 공장에서\n직접 만듭니다",
     sub: "절단, 가공, 도색, 조립을 공장 안에서 끝내기 때문에 일정과 품질을 저희가 통제합니다.",
     alt: "수산나디자인 공장 작업실에서 간판 도면을 작업하는 모습",
   },
@@ -111,6 +114,22 @@ export default async function NewHome() {
 
   return (
     <div className={`new-home ${pretendard.variable} ${archivo.variable}`}>
+      {/* 이 페이지가 회사(layout 의 `#business`)의 한 페이지임을 검색엔진에 알립니다 */}
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "@id": `${site.url}/new#webpage`,
+          url: `${site.url}/new`,
+          name: `${seo.pages["/new"].title} | ${site.name}`,
+          description: seo.pages["/new"].description,
+          inLanguage: "ko-KR",
+          isPartOf: { "@type": "WebSite", name: site.name, url: `${site.url}/` },
+          about: { "@id": `${site.url}/#business` },
+        }}
+      />
+      {/* 두 홈 나눠 보기(F37) — 이 브라우저는 이제 로고를 눌러도 /new 로 옵니다 */}
+      <RememberHome variant="new" />
       <HeroPop
         slides={slides}
         eyebrow="간판 제작 및 시공"
@@ -244,6 +263,76 @@ export default async function NewHome() {
           />
         </div>
       </section>
+
+      {/*
+        간판 종류 안내(F38, 2026-11-20) — 전국 검색량이 큰 간판 종류마다 «무엇인지, 무엇을 먼저 정하나»를 답합니다.
+        같은 종이색 바탕, 칸·상자 없이 글자만(위 «사업 영역»과 같은 결).
+      */}
+      <section aria-labelledby="sign-guide" className="sec-y">
+        <div className="wrap">
+          <SectionHeading
+            eyebrow="SIGN TYPES"
+            title={<span id="sign-guide">간판 종류별 제작 안내</span>}
+            desc="채널 간판, 현판, 스카시, 입간판, 네온 사인까지. 많이 찾는 간판 종류와 정할 것을 정리했습니다."
+          />
+          <ul className="mt-10 grid gap-x-12 gap-y-9 md:grid-cols-2 lg:grid-cols-3">
+            {signGuides.map((g) => (
+              <li key={g.name}>
+                <h3 className="text-xl font-black">{g.name}</h3>
+                <p className="mt-1 text-[13px] leading-relaxed text-ink-500">{g.also}</p>
+                <p className="mt-3 text-[15px] leading-relaxed md:text-base">{g.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 자주 묻는 것(F38) — FAQPage 구조화 데이터와 같은 문장 */}
+      <section aria-labelledby="sign-faq" className="sec-y">
+        <div className="wrap max-w-3xl">
+          <SectionHeading eyebrow="FAQ" title={<span id="sign-faq">간판 제작, 자주 묻는 것</span>} />
+          <div className="mt-8 divide-y divide-ink/10">
+            {newFaq.map((f) => (
+              <details key={f.q} className="group py-5">
+                <summary className="cursor-pointer list-none text-lg font-bold">
+                  <h3 className="inline">{f.q}</h3>
+                </summary>
+                <p className="mt-3 text-[15px] leading-relaxed text-ink-500 md:text-base">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": `${site.url}/new#faq`,
+          mainEntity: newFaq.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "@id": `${site.url}/new#service`,
+          serviceType: "간판 디자인, 제작, 시공",
+          provider: { "@id": `${site.url}/#business` },
+          areaServed: { "@type": "Country", name: "대한민국" },
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "간판 종류",
+            itemListElement: signGuides.map((g) => ({
+              "@type": "Offer",
+              itemOffered: { "@type": "Service", name: g.name, description: g.body },
+            })),
+          },
+        }}
+      />
 
       {/* 마무리 — 예전 홈과 같은 문구·단추, 위 경계선 없이 */}
       <section className="sec-y text-center">

@@ -12,7 +12,7 @@ import { getPreview } from "@/lib/preview";
 import { ogImage } from "@/lib/seo";
 
 /**
- * /acrylic: 아크릴 글자와 표지판 페이지 (F37). 머리말과 맨 아래까지 따로인 독립 페이지입니다.
+ * /acrylic: 아크릴 글자와 표지판 페이지 (F39). 머리말과 맨 아래까지 따로인 독립 페이지입니다.
  *
  * - 나중에 다른 주소로 떼어 낼 수 있게 `app/acrylic` `components/acrylic` `public/acrylic` 안에 모았습니다.
  * - 고른 것은 1안(`components/acrylic/v1`)입니다. `?v=2`(고르지 않은 2안)는 페이지를 연 뒤에도 관리자 미리보기와 개발 서버에서만 열립니다. 안마다 글꼴과 CSS 를 자기 폴더에 둡니다.
