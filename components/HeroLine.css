@@ -1,0 +1,78 @@
+/**
+ * /new 선 배치 첫 화면 (F40). 자리와 글자 단계는 아크릴 1안 `components/acrylic/v1/v1.css` 의 `.v1-panel` 값입니다.
+ * --t 는 화면 폭 390 에서 0px, 1440 에서 1px. 단이 접히는 폭은 900px.
+ */
+.hl {
+  --t: clamp(0px, calc((100vw - 390px) / 1050), 1px);
+  --line: calc(100% * 0.4989);
+  --left: 369px;
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+  background: #181416;
+  color: #fff;
+  font-family: var(--font-pretendard-new), var(--font-sans);
+  letter-spacing: -0.02em;
+  touch-action: pan-y;
+}
+.hl-photo { position: absolute; inset: 0; }
+.hl-photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); }
+/* 막: 전체를 고르게 덮고, 글자가 있는 선 아래를 조금 더 짙게 */
+.hl-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(24 20 22 / 0) 30%, rgb(24 20 22 / 0.5) 52%, rgb(24 20 22 / 0.55)), rgb(24 20 22 / var(--shade)); }
+.hl-move { transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
+
+.hl-line { position: absolute; top: var(--line); left: 0; right: 0; height: 1px; background: rgb(255 255 255 / 0.28); }
+.hl-line::after { content: ""; position: absolute; inset: 0; background: #fff; transform: scaleX(var(--grow)); transform-origin: left; transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
+.hl-no, .hl-side { position: absolute; left: 32px; font-size: 14px; line-height: 1.4; }
+.hl-no { top: calc(var(--line) - 38px); font-variant-numeric: tabular-nums; }
+.hl-side { top: calc(var(--line) + 19px); }
+
+.hl-copy { position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.2s, visibility 0s 0.2s; }
+.hl-copy.is-on { opacity: 1; visibility: visible; transition: opacity 0.6s 0.2s, visibility 0s; }
+.hl-copy > * { pointer-events: auto; }
+.hl-tag { position: absolute; left: var(--left); top: calc(var(--line) - 41px); display: inline-flex; align-items: center; height: 27px; padding-inline: 11px; border-radius: 14px; color: #241f21; font-size: 14px; }
+.hl-tag svg { width: 16px; height: 16px; margin-right: 5px; }
+.hl-text { position: absolute; left: var(--left); top: calc(var(--line) + 31px); transform: translateX(28px); transition: transform 0s 0.2s; }
+.is-on .hl-text { transform: none; transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s; }
+.hl-text h1, .hl-text h2 { font-size: calc(30px + 13 * var(--t)); line-height: 1.12; letter-spacing: -0.03em; font-weight: 600; word-break: keep-all; }
+.hl-text h1 span, .hl-text h2 span, .hl-card b span { display: block; }
+.hl-sub { max-width: 480px; margin-top: 16px; font-size: 16px; line-height: 1.55; word-break: keep-all; }
+
+.hl-pair { display: inline-flex; margin-top: 26px; color: #241f21; font-size: 14px; }
+.hl-pair span { display: grid; place-items: center; height: 44px; border-radius: 12px; background: #fff; transition: background-color 0.25s, margin 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.hl-pair span:first-child { width: 44px; }
+.hl-pair span:last-child { padding-inline: 17px; }
+.hl-pair svg { width: 20px; height: 20px; }
+.hl-pair:hover span { background: #35c2b8; }
+.hl-pair:hover span:last-child { margin-left: 4px; }
+
+.hl-card { position: absolute; right: 23px; bottom: 25px; display: grid; align-content: space-between; width: 272px; height: 143px; padding: 16px 112px 16px 18px; border-radius: 12px; background: #fff; color: #241f21; }
+.hl-card b { font-size: calc(16px + 3 * var(--t)); line-height: 1.3; font-weight: 600; }
+.hl-card-link { font-size: 14px; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.hl-card img { position: absolute; top: 14px; right: 18px; width: 76px; height: 114px; object-fit: cover; }
+
+.hl-nav { position: absolute; right: 23px; top: calc(var(--line) - 48px); display: flex; }
+.hl-nav button { display: grid; place-items: center; width: 48px; height: 44px; transition: color 0.2s; }
+.hl-nav button:hover { color: #35c2b8; }
+.hl a:focus-visible, .hl button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 1199px) { .hl { --left: 200px; } }
+@media (max-width: 899px) {
+  .hl { --line: calc(100% * 0.41); --left: 48px; min-height: 640px; }
+  /* 세로 화면을 가득 채우면 간판이 양옆으로 잘려서, 사진을 위 62% 에 두고 아래로 어둡게 사라지게 합니다 */
+  .hl-photo img { height: 62%; object-position: var(--pos-m); -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+  .hl-photo::after { background: linear-gradient(rgb(24 20 22 / 0) 20%, rgb(24 20 22 / 0.55) 37%), rgb(24 20 22 / calc(var(--shade) * 0.8)); }
+  .hl-no { left: 16px; }
+  .hl-side { display: none; }
+  .hl-text { right: 16px; top: calc(var(--line) + 20px); }
+  .hl-sub { margin-top: 12px; font-size: 15px; }
+  .hl-pair { margin-top: 20px; }
+  .hl-card { right: auto; left: 46px; bottom: 82px; width: 246px; height: 116px; padding: 12px 92px 12px 16px; }
+  .hl-card img { top: 10px; right: 12px; width: 66px; height: 96px; }
+  .hl-nav { right: 6px; }
+  .hl-nav button { width: 44px; }
+}
+@media (max-width: 899px) and (max-height: 760px) { .hl-card { display: none; } }
+@media (min-width: 900px) and (max-height: 700px) { .hl { --line: calc(100% * 0.4); } }
+@media (prefers-reduced-motion: reduce) { .hl-move, .hl-line::after, .hl-copy, .hl-copy.is-on, .hl-text, .is-on .hl-text { transition: none; } }

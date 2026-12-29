@@ -53,6 +53,8 @@ const SOLID_AT = 40;
 export default function Header({
   /** 아크릴 메뉴를 세울지. `SHOW_ACRYLIC || 미리보기 켜짐 || 개발 서버` (F39) */
   acrylicVisible = false,
+  /** `/new` 첫 화면이 사진을 가득 까는 판인지. `NEW_LINE_HERO || 미리보기 켜짐 || 개발 서버` (F40). 맨 위에서 흰 글자를 씁니다 */
+  newPhotoHero = false,
   /** 제품 메뉴를 세울지. `SHOW_PRODUCTS || 미리보기 켜짐` (F23·F24) */
   productsVisible = false,
   /** 글꼴 메뉴를 세울지. `SHOW_FONTS || 미리보기 켜짐` (F25) */
@@ -63,6 +65,7 @@ export default function Header({
   makerBeta = "",
 }: {
   acrylicVisible?: boolean;
+  newPhotoHero?: boolean;
   productsVisible?: boolean;
   fontsVisible?: boolean;
   makerVisible?: boolean;
@@ -118,7 +121,7 @@ export default function Header({
   // 투명 상태: 홈 + 아직 스크롤 안 함 + 모바일 메뉴 닫힘
   const clear = overlay && !scrolled && !open;
   /** 흰 글자·흰 로고를 쓰는 상태(사진 위 투명 머리띠). /new 는 종이색 바탕이라 늘 먹 글자 */
-  const light = clear && !paperHome;
+  const light = clear && (!paperHome || newPhotoHero);
 
   return (
     <header
