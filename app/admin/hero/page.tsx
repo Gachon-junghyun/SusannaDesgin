@@ -26,11 +26,11 @@ export default async function AdminHeroPage({
     <AdminShell
       user={user}
       title="첫 화면 사진"
-      desc="홈페이지를 열면 가장 먼저 보이는 큰 사진입니다. 여러 장 넣으면 자동으로 넘어갑니다."
+      desc="예전 홈 화면(/new)의 첫 화면 사진입니다. 여러 장 넣으면 자동으로 넘어갑니다. 지금 메인 홈의 첫 화면 사진은 여기서 바뀌지 않습니다."
     >
       {saved && (
         <p className="mb-6 rounded-lg bg-brand/10 px-4 py-3 text-[14px] font-bold text-brand-700">
-          저장했습니다. 홈페이지에 바로 반영됩니다.
+          저장했습니다. /new 화면에 바로 반영됩니다.
         </p>
       )}
 

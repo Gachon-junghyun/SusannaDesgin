@@ -53,7 +53,7 @@ const SOLID_AT = 40;
 export default function Header({
   /** 아크릴 메뉴를 세울지. `SHOW_ACRYLIC || 미리보기 켜짐 || 개발 서버` (F39) */
   acrylicVisible = false,
-  /** `/new` 첫 화면이 사진을 가득 까는 판인지. `NEW_LINE_HERO || 미리보기 켜짐 || 개발 서버` (F40). 맨 위에서 흰 글자를 씁니다 */
+  /** 메인 홈 첫 화면이 사진을 가득 까는 판인지. `NEW_LINE_HERO || 미리보기 켜짐 || 개발 서버` (F40). 맨 위에서 흰 글자를 씁니다 */
   newPhotoHero = false,
   /** 제품 메뉴를 세울지. `SHOW_PRODUCTS || 미리보기 켜짐` (F23·F24) */
   productsVisible = false,
@@ -87,9 +87,9 @@ export default function Header({
   ];
 
   /** 홈은 히어로 사진 위에 헤더가 투명하게 얹힙니다 */
-  /** /new(2026-11-17) — 종이색 첫 화면 위에 투명하게 얹고 먹 글자. 스크롤하면 종이색 바 */
-  const paperHome = pathname === "/new";
-  const overlay = pathname === "/" || paperHome;
+  /** 메인 홈(`HomeLine`, 2026-12-29 에 /new 와 맞바꿈) — 종이색 첫 화면 위에 투명하게 얹고 먹 글자. 스크롤하면 종이색 바 */
+  const paperHome = pathname === "/";
+  const overlay = pathname === "/new" || paperHome;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > SOLID_AT);

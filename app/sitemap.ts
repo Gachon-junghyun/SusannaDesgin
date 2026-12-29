@@ -47,16 +47,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
    * 사이트맵을 열 때마다 아홉 주소가 다 «방금 바뀜»이었습니다. 구글 원문은 *"Google uses the <lastmod>
    * value if it's consistently and verifiably … accurate"* — 늘 지금이면 이 칸을 아예 안 믿게 되고,
    * 나중에 생길 시공사례 상세의 진짜 날짜까지 같이 무시당합니다.
-   * - 홈: 히어로·실적·문구 블록(CMS) 중 가장 최근 수정
+   * - `/new`(예전 홈 화면): 히어로·실적·문구 블록(CMS) 중 가장 최근 수정
    * - `/works`: 실적·공개 시공사례 중 가장 최근 수정
    * - 나머지: 코드로만 바뀌는 페이지라 DB 에 날짜가 없습니다 → **안 적습니다**(모르면 빼는 게 맞습니다)
    */
   const sites = await getPublishedSites();
   const casesLatest = sites.reduce((m, c) => Math.max(m, new Date(c.updated_at).getTime() || 0), 0);
-  const [homeLatest, worksLatest, newLatest] = await Promise.all([
+  const [newLatest, worksLatest, homeLatest] = await Promise.all([
     latestUpdate(["hero_slides", "works", "content_blocks"]),
     latestUpdate(["works"]),
-    // /new 첫 화면은 파일(slides.json)이라 DB 날짜가 없고, 아래 구역(실적·문구 블록)만 CMS 입니다
+    // 메인 홈(HomeLine, 2026-12-29 에 /new 와 맞바꿈) 첫 화면은 파일이라 DB 날짜가 없고, 아래 구역(실적·문구 블록)만 CMS 입니다
     latestUpdate(["works", "content_blocks"]),
   ]);
   const worksDate = Math.max(worksLatest?.getTime() ?? 0, casesLatest);

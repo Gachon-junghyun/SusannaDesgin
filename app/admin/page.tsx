@@ -54,7 +54,7 @@ export default async function AdminHome() {
       title: "첫 화면 사진",
       count: heroCount.count ?? 0,
       unit: "장",
-      desc: "홈페이지를 열면 제일 먼저 보이는 큰 사진입니다. 추가·교체·순서 변경·삭제를 할 수 있습니다.",
+      desc: "예전 홈 화면(/new)의 첫 화면 사진입니다. 추가·교체·순서 변경·삭제를 할 수 있습니다.",
     },
     {
       href: "/admin/works",

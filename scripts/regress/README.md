@@ -7,7 +7,7 @@
 이미 Python Playwright와 Chrome이 설치된 PC에서 대상 서버를 먼저 켭니다. Node 의존성 추가나 브라우저 설치는 하지 않습니다.
 
 ```powershell
-python scripts/regress/scroll.py http://localhost:3000
+python scripts/regress/scroll.py http://localhost:3000/new  # 예전 홈 화면(HeroSlider)은 2026-12-29 부터 /new
 python scripts/regress/form.py http://localhost:3000
 # OpenNext 미리보기 예
 python scripts/regress/scroll.py http://localhost:8787
