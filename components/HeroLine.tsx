@@ -10,7 +10,7 @@ import "./HeroLine.css";
  * 아크릴 페이지 두 번째 화면(`components/acrylic/v1/Panels.tsx`)의 배치를 그대로 옮긴 것입니다: 화면을 채운 사진, 가운데 가로 선,
  * 선 위에 번호와 꼬리표, 선 아래에 큰 글과 단추, 오른쪽 아래 카드. 떠다니는 사진 조각(아크릴 첫 화면)은 쓰지 않습니다.
  *
- * 다른 점: 아크릴은 스크롤로 아래에서 덮이고, 여기는 **사진이 옆으로 밀려** 넘어갑니다(자동 6.5초, 화살표, 손가락). 선과 번호는 제자리에 있고
+ * 다른 점: 아크릴은 스크롤로 아래에서 덮이고, 여기는 **사진이 옆으로 밀려** 넘어갑니다(자동 15초, 화면의 화살표, 키보드 ←·→, 손가락). 선과 번호는 제자리에 있고
  * 흰 선이 지금 장만큼 자랍니다. 글은 모든 장이 HTML 에 있고 `h1` 을 켠 한 장만 h1 입니다(F1 규칙).
  */
 export type LineSlide = {
@@ -23,8 +23,6 @@ export type LineSlide = {
   posM: string;
   /** 흰 글자가 읽히게 덮는 막의 짙기 */
   shade: number;
-  /** PC 에서 아래 전체 대신 왼쪽 이 폭(%)까지만 짙게 덮습니다. 간판을 밝게 두고 싶은 장에 씁니다 */
-  leftShade?: number;
   /** 이 페이지의 h1 로 쓸 장. 순서를 바꿔도 회사 이름이 든 문장이 h1 이게 따로 정합니다 */
   h1?: boolean;
   tag: string;
@@ -36,12 +34,14 @@ export type LineSlide = {
   card: { href: string; title: string[]; link: string; pos: string };
 };
 
-const INTERVAL = 6500;
+const INTERVAL = 15000;
 
 export default function HeroLine({ slides, side, cta }: { slides: LineSlide[]; side: string; cta: { href: string; label: string } }) {
   const [i, setI] = useState(0);
+  /** 손가락이 닿아 있는 동안 */
   const [paused, setPaused] = useState(false);
-  /** 정지 단추로 멈춘 상태. 마우스가 나가도 다시 돌지 않게 `paused` 와 나눕니다(F12) */
+  const root = useRef<HTMLElement>(null);
+  /** 정지 단추로 멈춘 상태(F12). 마우스를 올려 멈추기는 없습니다. 화면을 꽉 채우는 첫 화면이라 PC 에서 거의 안 넘어가게 됩니다 */
   const [stopped, setStopped] = useState(false);
   /** 옆으로 밀 때 다음 사진이 비어 보이지 않게, 첫 사진이 뜬 뒤 나머지를 받습니다 */
   const [ready, setReady] = useState(false);
@@ -63,13 +63,25 @@ export default function HeroLine({ slides, side, cta }: { slides: LineSlide[]; s
     return () => window.clearTimeout(t);
   }, [i, paused, stopped, go, n]);
 
+  // 키보드 ←·→. 첫 화면이 절반 넘게 보이고 글을 입력하는 중이 아닐 때만
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.target instanceof HTMLElement && e.target.closest("input, textarea, select, [contenteditable], [role=dialog]")) return;
+      const r = root.current?.getBoundingClientRect();
+      if (!r || r.bottom < window.innerHeight / 2) return;
+      go(e.key === "ArrowRight" ? 1 : -1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [go]);
+
   return (
     <section
+      ref={root}
       className="hl"
       aria-roledescription="carousel"
       aria-label="수산나디자인 소개"
-      onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
-      onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
       onTouchStart={(e) => {
         touchX.current = e.touches[0].clientX;
         setPaused(true);
@@ -90,8 +102,8 @@ export default function HeroLine({ slides, side, cta }: { slides: LineSlide[]; s
           key={s.src}
           aria-hidden={k !== i}
           // 두 칸 이상 떨어진 장은 화면 밖에서 반대쪽 끝으로 옮겨 갈 수 있어 움직임을 끕니다(화면을 가로질러 날아가지 않게)
-          className={`hl-photo ${s.leftShade ? "is-left" : ""} ${Math.abs(gap(k)) < 2 ? "hl-move" : ""}`}
-          style={{ transform: `translate3d(${gap(k) * 100}%, 0, 0)`, "--shade": s.shade, "--edge": `${s.leftShade ?? 0}%`, "--pos": s.pos, "--pos-m": s.posM } as React.CSSProperties}
+          className={`hl-photo ${Math.abs(gap(k)) < 2 ? "hl-move" : ""}`}
+          style={{ transform: `translate3d(${gap(k) * 100}%, 0, 0)`, "--shade": s.shade, "--pos": s.pos, "--pos-m": s.posM } as React.CSSProperties}
         >
           <picture>
             {s.srcM && <source media="(max-width: 899px)" srcSet={s.srcM} />}

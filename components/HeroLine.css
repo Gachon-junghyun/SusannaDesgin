@@ -21,10 +21,6 @@
 .hl-photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos); }
 /* 막: 메뉴가 있는 맨 위를 짙게, 전체를 고르게 덮고, 글자가 있는 선 아래를 조금 더 짙게 */
 .hl-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(24 20 22 / 0.6), rgb(24 20 22 / 0.42) 11%, rgb(24 20 22 / 0) 24%), linear-gradient(rgb(24 20 22 / 0) 30%, rgb(24 20 22 / 0.5) 52%, rgb(24 20 22 / 0.55)), rgb(24 20 22 / var(--shade)); }
-/* `leftShade` 를 준 장: 아래 전체가 아니라 글이 있는 왼쪽만 짙게 해서 간판을 밝게 둡니다 */
-@media (min-width: 900px) {
-  .hl-photo.is-left::after { background: linear-gradient(rgb(24 20 22 / 0.72), rgb(24 20 22 / 0.6) 14%, rgb(24 20 22 / 0) 36%), linear-gradient(90deg, rgb(24 20 22 / 0.72) calc(var(--edge) - 8%), rgb(24 20 22 / 0.62) var(--edge), rgb(24 20 22 / 0) calc(var(--edge) + 14%)), rgb(24 20 22 / var(--shade)); }
-}
 .hl-move { transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1); }
 
 .hl-line { position: absolute; top: var(--line); left: 0; right: 0; height: 1px; background: rgb(255 255 255 / 0.28); }

@@ -87,13 +87,13 @@ const COPY: { title: string; sub?: string; alt: string }[] = [
 /**
  * 선 배치 첫 화면(F40)의 사진·꼬리표·카드. 문구는 위 COPY 에서 가져오고, 힐스테이트와 로프 장만 여기 적습니다.
  * 글자가 선 아래에 오므로 간판이 사진 위쪽 절반에 있는 것만 씁니다. 무대 사인은 간판이 글 오른쪽에 오게 잘랐고 폰은 따로 자른 그림(`srcM`)입니다.
- * 1장(옥상 채널)은 사람이 맨 앞에 두라고 한 사진입니다(2026-12-29). 글자가 간판 아랫부분에 걸치지만 글 쪽(왼쪽)만 짙게 덮어 간판은 밝게 둡니다.
+ * 2장(옥상 채널)은 글자가 간판 아랫부분에 걸칩니다. 왼쪽만 짙게 덮는 판은 사람이 뺐습니다(2026-12-29).
  * 카드 그림은 같은 사진에서 간판 자리를 자릅니다.
  */
 const LINE: LineSlide[] = [
-  { ...COPY[2], src: "/images/hero-line/rooftop.webp", pos: "50% 100%", posM: "38% 50%", shade: 0.1, leftShade: 52, tag: "옥상 간판", icon: "letters", color: "#9be3dc", card: { href: "/works", title: ["주요실적", "시공 사례"], link: "주요실적 보기", pos: "42% 60%" } },
   { ...COPY[0], h1: true, src: "/images/hero-line/factory.webp", pos: "60% 40%", posM: "72% 50%", shade: 0.28, tag: "수산나디자인", icon: "letters", color: "#35c2b8", card: { href: "/about", title: ["수산나디자인", "회사소개"], link: "회사소개 보기", pos: "71% 34%" } },
-  { ...COPY[1], src: "/images/hero-line/stage.webp", srcM: "/images/hero-line/stage_m.webp", pos: "50% 100%", posM: "50% 0%", shade: 0.1, leftShade: 38, tag: "무대 사인", icon: "signs", color: "#ff9d8f", card: { href: "/sign-design", title: ["간판 종류와", "재질"], link: "간판디자인 보기", pos: "56% 60%" } },
+  { ...COPY[2], src: "/images/hero-line/rooftop.webp", pos: "50% 100%", posM: "38% 50%", shade: 0.24, tag: "옥상 간판", icon: "letters", color: "#9be3dc", card: { href: "/works", title: ["주요실적", "시공 사례"], link: "주요실적 보기", pos: "42% 60%" } },
+  { ...COPY[1], src: "/images/hero-line/stage.webp", srcM: "/images/hero-line/stage_m.webp", pos: "50% 100%", posM: "50% 0%", shade: 0.12, tag: "무대 사인", icon: "signs", color: "#ff9d8f", card: { href: "/sign-design", title: ["간판 종류와", "재질"], link: "간판디자인 보기", pos: "56% 60%" } },
   { title: "밤에도 환하게\n보이는 간판", sub: "건물 외벽과 옥상 간판을 디자인하고 제작, 시공합니다.", src: "/images/hero-line/hillstate.webp", alt: "밤에 불이 켜진 힐스테이트 옥상 채널 간판", pos: "50% 100%", posM: "56% 50%", shade: 0.12, tag: "야간 간판", icon: "lightbox", color: "#ffe08a", card: { href: "/sign-design", title: ["간판 종류와", "재질"], link: "간판디자인 보기", pos: "50% 48%" } },
   { title: "높은 외벽도\n직접 시공합니다", sub: "상담부터 시공 후 관리까지 한자리에서 맡습니다.", src: "/images/hero-line/rope.webp", alt: "로프를 타고 건물 외벽에 대형 채널 간판을 시공하는 모습", pos: "50% 45%", posM: "50% 50%", shade: 0.34, tag: "외벽 시공", icon: "build", color: "#a9cdf5", card: { href: "/works", title: ["주요실적", "시공 사례"], link: "주요실적 보기", pos: "48% 40%" } },
   { ...COPY[3], src: "/images/hero-line/outlet.webp", pos: "50% 33%", posM: "38% 50%", shade: 0.36, tag: "철구조물", icon: "signs", color: "#e6cfa8", card: { href: "/signs", title: ["사업영역", "철구조물"], link: "사업영역 보기", pos: "44% 30%" } },
@@ -149,7 +149,7 @@ export default async function NewHome() {
       />
       {/* 두 홈 나눠 보기(F37) — 이 브라우저는 이제 로고를 눌러도 /new 로 옵니다 */}
       <RememberHome variant="new" />
-      {/* F40 — 손님에겐 아직 HeroPop. 관리자 미리보기와 개발 서버에서만 선 배치 */}
+      {/* F40 — 2026-12-29 부터 모두에게 선 배치. `NEW_LINE_HERO` 를 끄면 예전 HeroPop 으로 돌아갑니다 */}
       {lineHero ? (
         <HeroLine
           slides={LINE}

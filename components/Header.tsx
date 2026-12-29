@@ -90,8 +90,6 @@ export default function Header({
   /** /new(2026-11-17) — 종이색 첫 화면 위에 투명하게 얹고 먹 글자. 스크롤하면 종이색 바 */
   const paperHome = pathname === "/new";
   const overlay = pathname === "/" || paperHome;
-  /** 큰 글씨 메뉴(2026-12-29 사람: «상단 네비게이션 바 글씨 전체적으로 키워줘»). 새 첫 화면(F40)이 보이는 곳에서만 */
-  const big = paperHome && newPhotoHero;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > SOLID_AT);
@@ -145,7 +143,7 @@ export default function Header({
           light ? "text-white" : paperHome ? (clear ? "text-ink" : "bg-paper/95 text-ink") : "bg-ink text-white"
         }`}
       >
-        <div className={`wrap flex h-9 items-center justify-between ${big ? "text-[15px]" : "text-[13px]"}`}>
+        <div className="wrap flex h-9 items-center justify-between text-[13px]">
           <p className={light ? "text-white/70" : paperHome ? "text-ink-500" : "text-white/60"}>
             {site.hours} · {site.hoursNote}
           </p>
@@ -187,7 +185,7 @@ export default function Header({
           </Link>
 
           <nav aria-label="주 메뉴" className="hidden lg:block">
-            <ul className={`flex items-center gap-5 ${big ? "xl:gap-6 min-[1500px]:gap-9 whitespace-nowrap" : "xl:gap-9"}`}>
+            <ul className="flex items-center gap-5 xl:gap-9">
               {nav.map((n) => {
                 const active = pathname.startsWith(n.href);
                 return (
@@ -195,7 +193,7 @@ export default function Header({
                     <Link
                       href={n.href}
                       aria-current={active ? "page" : undefined}
-                      className={`relative ${!big ? "text-[16px]" : nav.length > 8 ? "text-[16px] min-[1400px]:text-[19px]" : "text-[16px] xl:text-[19px]"} font-semibold transition-colors ${
+                      className={`relative text-[16px] font-semibold transition-colors ${
                         light
                           ? "text-white/90 hover:text-white"
                           : active
@@ -228,7 +226,7 @@ export default function Header({
 
             <Link
               href="/quote"
-              className={`btn hidden px-5 py-2.5 sm:inline-flex ${big ? "text-[15px] xl:text-[18px]" : "text-[15px]"}`}
+              className="btn hidden px-5 py-2.5 text-[15px] sm:inline-flex"
             >
               무료 견적
               <span aria-hidden="true" className="ml-1">↗</span>
@@ -280,7 +278,7 @@ export default function Header({
                   <Link
                     href={n.href}
                     onClick={() => setOpen(false)}
-                    className={`flex items-center justify-between py-4 font-bold ${big ? "text-xl" : "text-lg"}`}
+                    className="flex items-center justify-between py-4 text-lg font-bold"
                   >
                     <span>
                       {n.label}

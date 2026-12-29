@@ -119,7 +119,7 @@ export const PROCESS_PANELS_ON_HOME: boolean = true;
 
 /**
  * `/new` 첫 화면을 아크릴 페이지(F39) 두 번째 화면의 배치로 그릴지 (2026-12-29 사람: «아크릴 페이지 레이아웃을 /new에 적용해달라»).
- * 🔴 꺼져 있는 동안 손님은 예전 첫 화면(`HeroPop`)을 보고, «새 디자인 미리보기»(F23)를 켠 관리자와 개발 서버에서만 새 화면이 보입니다.
+ * 🟢 **2026-12-29 손님에게 열었습니다**(사람: «이제 모든 사람이 저걸 보게 해줘»). 끄면 손님은 예전 첫 화면(`HeroPop`)으로 돌아가고 관리자 미리보기(F23)에서만 보입니다.
  * 머리띠 글자색(`components/Header.tsx` 의 `newPhotoHero`)도 이 값에서 같이 갈립니다.
  */
-export const NEW_LINE_HERO: boolean = false;
+export const NEW_LINE_HERO: boolean = true;
