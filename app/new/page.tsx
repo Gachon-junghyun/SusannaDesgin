@@ -85,16 +85,18 @@ const COPY: { title: string; sub?: string; alt: string }[] = [
 ];
 
 /**
- * 선 배치 첫 화면(F40)의 사진·꼬리표·카드. 문구는 위 COPY 를 같은 순서로 씁니다.
- * 글자가 선 아래에 오므로 간판이 사진 위쪽 절반에 있는 것만 씁니다. 그래서 2·3장은 HeroPop 과 다른 시공 사진입니다.
+ * 선 배치 첫 화면(F40)의 사진·꼬리표·카드. 문구는 위 COPY 에서 가져오고, 로프 장만 여기 적습니다.
+ * 글자가 선 아래에 오므로 간판이 사진 위쪽 절반에 있는 것만 씁니다. 그래서 2장은 HeroPop 과 다른 시공 사진입니다.
+ * 3장(옥상 채널)은 글자가 간판 아랫부분에 걸치지만 사람이 넣어 달라고 한 사진이라 막을 짙게 해서 씁니다(2026-12-29).
  * 카드 그림은 같은 사진에서 간판 자리를 자릅니다.
  */
-const LINE: Omit<LineSlide, "title" | "sub">[] = [
-  { src: "/images/hero-line/1-factory.webp", alt: COPY[0].alt, pos: "60% 40%", posM: "72% 50%", shade: 0.28, tag: "수산나디자인", icon: "letters", color: "#35c2b8", card: { href: "/about", title: ["수산나디자인", "회사소개"], link: "회사소개 보기", pos: "71% 34%" } },
-  { src: "/images/hero-line/2-hillstate.webp", alt: "밤에 불이 켜진 힐스테이트 옥상 채널 간판", pos: "50% 100%", posM: "56% 50%", shade: 0.12, tag: "간판디자인", icon: "lightbox", color: "#ffe08a", card: { href: "/sign-design", title: ["간판 종류와", "재질"], link: "간판디자인 보기", pos: "50% 48%" } },
-  { src: "/images/hero-line/3-dgvis.webp", alt: "로프를 타고 건물 외벽에 대형 채널 간판을 시공하는 모습", pos: "50% 45%", posM: "50% 50%", shade: 0.34, tag: "외벽 시공", icon: "build", color: "#a9cdf5", card: { href: "/works", title: ["주요실적", "시공 사례"], link: "주요실적 보기", pos: "48% 40%" } },
-  { src: "/images/hero-line/4-outlet.webp", alt: COPY[3].alt, pos: "50% 33%", posM: "38% 50%", shade: 0.36, tag: "철구조물", icon: "signs", color: "#e6cfa8", card: { href: "/signs", title: ["사업영역", "철구조물"], link: "사업영역 보기", pos: "44% 30%" } },
-  { src: "/images/hero-line/5-workshop.webp", alt: COPY[4].alt, pos: "50% 40%", posM: "36% 50%", shade: 0.3, tag: "자체 공장", icon: "cutting", color: "#ffb27a", card: { href: "/process", title: ["업무", "프로세스"], link: "업무프로세스 보기", pos: "72% 55%" } },
+const LINE: LineSlide[] = [
+  { ...COPY[0], src: "/images/hero-line/1-factory.webp", pos: "60% 40%", posM: "72% 50%", shade: 0.28, tag: "수산나디자인", icon: "letters", color: "#35c2b8", card: { href: "/about", title: ["수산나디자인", "회사소개"], link: "회사소개 보기", pos: "71% 34%" } },
+  { ...COPY[1], src: "/images/hero-line/2-hillstate.webp", alt: "밤에 불이 켜진 힐스테이트 옥상 채널 간판", pos: "50% 100%", posM: "56% 50%", shade: 0.12, tag: "간판디자인", icon: "lightbox", color: "#ffe08a", card: { href: "/sign-design", title: ["간판 종류와", "재질"], link: "간판디자인 보기", pos: "50% 48%" } },
+  { ...COPY[2], src: "/images/hero-line/3-rooftop.webp", pos: "50% 100%", posM: "38% 50%", shade: 0.34, tag: "옥상 간판", icon: "letters", color: "#9be3dc", card: { href: "/works", title: ["주요실적", "시공 사례"], link: "주요실적 보기", pos: "42% 60%" } },
+  { title: "높은 외벽도\n직접 시공합니다", sub: "상담부터 시공 후 관리까지 한자리에서 맡습니다.", src: "/images/hero-line/4-rope.webp", alt: "로프를 타고 건물 외벽에 대형 채널 간판을 시공하는 모습", pos: "50% 45%", posM: "50% 50%", shade: 0.34, tag: "외벽 시공", icon: "build", color: "#a9cdf5", card: { href: "/works", title: ["주요실적", "시공 사례"], link: "주요실적 보기", pos: "48% 40%" } },
+  { ...COPY[3], src: "/images/hero-line/5-outlet.webp", pos: "50% 33%", posM: "38% 50%", shade: 0.36, tag: "철구조물", icon: "signs", color: "#e6cfa8", card: { href: "/signs", title: ["사업영역", "철구조물"], link: "사업영역 보기", pos: "44% 30%" } },
+  { ...COPY[4], src: "/images/hero-line/6-workshop.webp", pos: "50% 40%", posM: "36% 50%", shade: 0.3, tag: "자체 공장", icon: "cutting", color: "#ffb27a", card: { href: "/process", title: ["업무", "프로세스"], link: "업무프로세스 보기", pos: "72% 55%" } },
 ];
 
 /** 전국 광고용 — 문구에서 «대전» 지역 표현과 공장 평수를 지웁니다 */
@@ -149,7 +151,7 @@ export default async function NewHome() {
       {/* F40 — 손님에겐 아직 HeroPop. 관리자 미리보기와 개발 서버에서만 선 배치 */}
       {lineHero ? (
         <HeroLine
-          slides={LINE.map((l, k) => ({ ...l, title: COPY[k].title, sub: COPY[k].sub }))}
+          slides={LINE}
           side="간판 제작 및 시공"
           cta={{ href: "/quote", label: "간판 문의하기" }}
         />

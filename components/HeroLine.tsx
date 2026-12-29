@@ -11,7 +11,7 @@ import "./HeroLine.css";
  * 선 위에 번호와 꼬리표, 선 아래에 큰 글과 단추, 오른쪽 아래 카드. 떠다니는 사진 조각(아크릴 첫 화면)은 쓰지 않습니다.
  *
  * 다른 점: 아크릴은 스크롤로 아래에서 덮이고, 여기는 **사진이 옆으로 밀려** 넘어갑니다(자동 6.5초, 화살표, 손가락). 선과 번호는 제자리에 있고
- * 흰 선이 지금 장만큼 자랍니다. 글은 다섯 장 전부 HTML 에 있고 첫 장만 h1 입니다(F1 규칙).
+ * 흰 선이 지금 장만큼 자랍니다. 글은 모든 장이 HTML 에 있고 첫 장만 h1 입니다(F1 규칙).
  */
 export type LineSlide = {
   src: string;
@@ -42,7 +42,7 @@ export default function HeroLine({ slides, side, cta }: { slides: LineSlide[]; s
   const touchX = useRef<number | null>(null);
   const n = slides.length;
   const half = Math.floor(n / 2);
-  /** 지금 장에서 몇 칸 떨어져 있나(다섯 장이면 -2 … 2). 끝과 처음이 이어집니다 */
+  /** 지금 장에서 몇 칸 떨어져 있나(여섯 장이면 -3 … 2). 끝과 처음이 이어집니다 */
   const gap = (k: number) => ((k - i + n + half) % n) - half;
   const go = useCallback((d: number) => setI((v) => (v + d + n) % n), [n]);
 
@@ -83,8 +83,8 @@ export default function HeroLine({ slides, side, cta }: { slides: LineSlide[]; s
         <div
           key={s.src}
           aria-hidden={k !== i}
-          // 두 칸 떨어진 장은 화면 밖에서 반대쪽 끝으로 옮겨 가므로 움직임을 끕니다(화면을 가로질러 날아가지 않게)
-          className={`hl-photo ${Math.abs(gap(k)) < half ? "hl-move" : ""}`}
+          // 두 칸 이상 떨어진 장은 화면 밖에서 반대쪽 끝으로 옮겨 갈 수 있어 움직임을 끕니다(화면을 가로질러 날아가지 않게)
+          className={`hl-photo ${Math.abs(gap(k)) < 2 ? "hl-move" : ""}`}
           style={{ transform: `translate3d(${gap(k) * 100}%, 0, 0)`, "--shade": s.shade, "--pos": s.pos, "--pos-m": s.posM } as React.CSSProperties}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
