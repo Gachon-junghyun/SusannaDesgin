@@ -85,18 +85,19 @@ const COPY: { title: string; sub?: string; alt: string }[] = [
 ];
 
 /**
- * 선 배치 첫 화면(F40)의 사진·꼬리표·카드. 문구는 위 COPY 에서 가져오고, 로프 장만 여기 적습니다.
- * 글자가 선 아래에 오므로 간판이 사진 위쪽 절반에 있는 것만 씁니다. 그래서 2장은 HeroPop 과 다른 시공 사진입니다.
- * 3장(옥상 채널)은 글자가 간판 아랫부분에 걸치지만 사람이 넣어 달라고 한 사진이라 막을 짙게 해서 씁니다(2026-12-29).
+ * 선 배치 첫 화면(F40)의 사진·꼬리표·카드. 문구는 위 COPY 에서 가져오고, 힐스테이트와 로프 장만 여기 적습니다.
+ * 글자가 선 아래에 오므로 간판이 사진 위쪽 절반에 있는 것만 씁니다. 무대 사인은 간판이 글 오른쪽에 오게 잘랐고 폰은 따로 자른 그림(`srcM`)입니다.
+ * 1장(옥상 채널)은 사람이 맨 앞에 두라고 한 사진입니다(2026-12-29). 글자가 간판 아랫부분에 걸치지만 글 쪽(왼쪽)만 짙게 덮어 간판은 밝게 둡니다.
  * 카드 그림은 같은 사진에서 간판 자리를 자릅니다.
  */
 const LINE: LineSlide[] = [
-  { ...COPY[0], src: "/images/hero-line/1-factory.webp", pos: "60% 40%", posM: "72% 50%", shade: 0.28, tag: "수산나디자인", icon: "letters", color: "#35c2b8", card: { href: "/about", title: ["수산나디자인", "회사소개"], link: "회사소개 보기", pos: "71% 34%" } },
-  { ...COPY[1], src: "/images/hero-line/2-hillstate.webp", alt: "밤에 불이 켜진 힐스테이트 옥상 채널 간판", pos: "50% 100%", posM: "56% 50%", shade: 0.12, tag: "간판디자인", icon: "lightbox", color: "#ffe08a", card: { href: "/sign-design", title: ["간판 종류와", "재질"], link: "간판디자인 보기", pos: "50% 48%" } },
-  { ...COPY[2], src: "/images/hero-line/3-rooftop.webp", pos: "50% 100%", posM: "38% 50%", shade: 0.34, tag: "옥상 간판", icon: "letters", color: "#9be3dc", card: { href: "/works", title: ["주요실적", "시공 사례"], link: "주요실적 보기", pos: "42% 60%" } },
-  { title: "높은 외벽도\n직접 시공합니다", sub: "상담부터 시공 후 관리까지 한자리에서 맡습니다.", src: "/images/hero-line/4-rope.webp", alt: "로프를 타고 건물 외벽에 대형 채널 간판을 시공하는 모습", pos: "50% 45%", posM: "50% 50%", shade: 0.34, tag: "외벽 시공", icon: "build", color: "#a9cdf5", card: { href: "/works", title: ["주요실적", "시공 사례"], link: "주요실적 보기", pos: "48% 40%" } },
-  { ...COPY[3], src: "/images/hero-line/5-outlet.webp", pos: "50% 33%", posM: "38% 50%", shade: 0.36, tag: "철구조물", icon: "signs", color: "#e6cfa8", card: { href: "/signs", title: ["사업영역", "철구조물"], link: "사업영역 보기", pos: "44% 30%" } },
-  { ...COPY[4], src: "/images/hero-line/6-workshop.webp", pos: "50% 40%", posM: "36% 50%", shade: 0.3, tag: "자체 공장", icon: "cutting", color: "#ffb27a", card: { href: "/process", title: ["업무", "프로세스"], link: "업무프로세스 보기", pos: "72% 55%" } },
+  { ...COPY[2], src: "/images/hero-line/rooftop.webp", pos: "50% 100%", posM: "38% 50%", shade: 0.1, leftShade: 52, tag: "옥상 간판", icon: "letters", color: "#9be3dc", card: { href: "/works", title: ["주요실적", "시공 사례"], link: "주요실적 보기", pos: "42% 60%" } },
+  { ...COPY[0], h1: true, src: "/images/hero-line/factory.webp", pos: "60% 40%", posM: "72% 50%", shade: 0.28, tag: "수산나디자인", icon: "letters", color: "#35c2b8", card: { href: "/about", title: ["수산나디자인", "회사소개"], link: "회사소개 보기", pos: "71% 34%" } },
+  { ...COPY[1], src: "/images/hero-line/stage.webp", srcM: "/images/hero-line/stage_m.webp", pos: "50% 100%", posM: "50% 0%", shade: 0.1, leftShade: 38, tag: "무대 사인", icon: "signs", color: "#ff9d8f", card: { href: "/sign-design", title: ["간판 종류와", "재질"], link: "간판디자인 보기", pos: "56% 60%" } },
+  { title: "밤에도 환하게\n보이는 간판", sub: "건물 외벽과 옥상 간판을 디자인하고 제작, 시공합니다.", src: "/images/hero-line/hillstate.webp", alt: "밤에 불이 켜진 힐스테이트 옥상 채널 간판", pos: "50% 100%", posM: "56% 50%", shade: 0.12, tag: "야간 간판", icon: "lightbox", color: "#ffe08a", card: { href: "/sign-design", title: ["간판 종류와", "재질"], link: "간판디자인 보기", pos: "50% 48%" } },
+  { title: "높은 외벽도\n직접 시공합니다", sub: "상담부터 시공 후 관리까지 한자리에서 맡습니다.", src: "/images/hero-line/rope.webp", alt: "로프를 타고 건물 외벽에 대형 채널 간판을 시공하는 모습", pos: "50% 45%", posM: "50% 50%", shade: 0.34, tag: "외벽 시공", icon: "build", color: "#a9cdf5", card: { href: "/works", title: ["주요실적", "시공 사례"], link: "주요실적 보기", pos: "48% 40%" } },
+  { ...COPY[3], src: "/images/hero-line/outlet.webp", pos: "50% 33%", posM: "38% 50%", shade: 0.36, tag: "철구조물", icon: "signs", color: "#e6cfa8", card: { href: "/signs", title: ["사업영역", "철구조물"], link: "사업영역 보기", pos: "44% 30%" } },
+  { ...COPY[4], src: "/images/hero-line/workshop.webp", pos: "50% 40%", posM: "36% 50%", shade: 0.3, tag: "자체 공장", icon: "cutting", color: "#ffb27a", card: { href: "/process", title: ["업무", "프로세스"], link: "업무프로세스 보기", pos: "72% 55%" } },
 ];
 
 /** 전국 광고용 — 문구에서 «대전» 지역 표현과 공장 평수를 지웁니다 */
@@ -153,7 +154,7 @@ export default async function NewHome() {
         <HeroLine
           slides={LINE}
           side="간판 제작 및 시공"
-          cta={{ href: "/quote", label: "간판 문의하기" }}
+          cta={{ href: "/quote", label: "무료 견적 신청" }}
         />
       ) : (
         <HeroPop

@@ -11,16 +11,22 @@ import "./HeroLine.css";
  * 선 위에 번호와 꼬리표, 선 아래에 큰 글과 단추, 오른쪽 아래 카드. 떠다니는 사진 조각(아크릴 첫 화면)은 쓰지 않습니다.
  *
  * 다른 점: 아크릴은 스크롤로 아래에서 덮이고, 여기는 **사진이 옆으로 밀려** 넘어갑니다(자동 6.5초, 화살표, 손가락). 선과 번호는 제자리에 있고
- * 흰 선이 지금 장만큼 자랍니다. 글은 모든 장이 HTML 에 있고 첫 장만 h1 입니다(F1 규칙).
+ * 흰 선이 지금 장만큼 자랍니다. 글은 모든 장이 HTML 에 있고 `h1` 을 켠 한 장만 h1 입니다(F1 규칙).
  */
 export type LineSlide = {
   src: string;
+  /** 휴대폰용으로 따로 자른 사진. 없으면 `src` */
+  srcM?: string;
   alt: string;
   /** 사진에서 보일 자리(object-position). PC, 휴대폰 */
   pos: string;
   posM: string;
   /** 흰 글자가 읽히게 덮는 막의 짙기 */
   shade: number;
+  /** PC 에서 아래 전체 대신 왼쪽 이 폭(%)까지만 짙게 덮습니다. 간판을 밝게 두고 싶은 장에 씁니다 */
+  leftShade?: number;
+  /** 이 페이지의 h1 로 쓸 장. 순서를 바꿔도 회사 이름이 든 문장이 h1 이게 따로 정합니다 */
+  h1?: boolean;
   tag: string;
   icon: IconName;
   color: string;
@@ -42,7 +48,7 @@ export default function HeroLine({ slides, side, cta }: { slides: LineSlide[]; s
   const touchX = useRef<number | null>(null);
   const n = slides.length;
   const half = Math.floor(n / 2);
-  /** 지금 장에서 몇 칸 떨어져 있나(여섯 장이면 -3 … 2). 끝과 처음이 이어집니다 */
+  /** 지금 장에서 몇 칸 떨어져 있나(일곱 장이면 -3 … 3). 끝과 처음이 이어집니다 */
   const gap = (k: number) => ((k - i + n + half) % n) - half;
   const go = useCallback((d: number) => setI((v) => (v + d + n) % n), [n]);
 
@@ -84,11 +90,13 @@ export default function HeroLine({ slides, side, cta }: { slides: LineSlide[]; s
           key={s.src}
           aria-hidden={k !== i}
           // 두 칸 이상 떨어진 장은 화면 밖에서 반대쪽 끝으로 옮겨 갈 수 있어 움직임을 끕니다(화면을 가로질러 날아가지 않게)
-          className={`hl-photo ${Math.abs(gap(k)) < 2 ? "hl-move" : ""}`}
-          style={{ transform: `translate3d(${gap(k) * 100}%, 0, 0)`, "--shade": s.shade, "--pos": s.pos, "--pos-m": s.posM } as React.CSSProperties}
+          className={`hl-photo ${s.leftShade ? "is-left" : ""} ${Math.abs(gap(k)) < 2 ? "hl-move" : ""}`}
+          style={{ transform: `translate3d(${gap(k) * 100}%, 0, 0)`, "--shade": s.shade, "--edge": `${s.leftShade ?? 0}%`, "--pos": s.pos, "--pos-m": s.posM } as React.CSSProperties}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={s.src} alt={s.alt} loading={k === 0 || ready ? "eager" : "lazy"} fetchPriority={k === 0 ? "high" : undefined} draggable={false} />
+          <picture>
+            {s.srcM && <source media="(max-width: 899px)" srcSet={s.srcM} />}
+            <img src={s.src} alt={s.alt} loading={k === 0 || ready ? "eager" : "lazy"} fetchPriority={k === 0 ? "high" : undefined} draggable={false} />
+          </picture>
         </div>
       ))}
 
@@ -97,7 +105,7 @@ export default function HeroLine({ slides, side, cta }: { slides: LineSlide[]; s
       <p className="hl-side">{side}</p>
 
       {slides.map((s, k) => {
-        const T = k === 0 ? "h1" : "h2";
+        const T = s.h1 ? "h1" : "h2";
         return (
           <div key={s.src} className={`hl-copy ${k === i ? "is-on" : ""}`} aria-hidden={k !== i}>
             <p className="hl-tag" style={{ background: s.color }}>
@@ -111,11 +119,8 @@ export default function HeroLine({ slides, side, cta }: { slides: LineSlide[]; s
                 ))}
               </T>
               {s.sub && <p className="hl-sub">{s.sub}</p>}
-              <Link href={cta.href} className="hl-pair">
-                <span>
-                  <Icon name={s.icon} />
-                </span>
-                <span>{cta.label}</span>
+              <Link href={cta.href} className="hl-cta btn btn-brand">
+                {cta.label} <span aria-hidden="true" className="ml-1">→</span>
               </Link>
             </div>
             <Link href={s.card.href} className="hl-card">
